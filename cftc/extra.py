@@ -47,6 +47,8 @@ def _num(s):
 
 # --------------------------------------------------------------------------- ICE Futures Europe COT
 ICE_URL = "https://www.ice.com/publicdocs/futures/COTHist{}.csv"
+# from Nov 2026 ICE publishes the current year here; the old address stopped at 3 Nov 2026
+ICE_URL_AUTO = "https://www.ice.com/publicdocs/cot_report/automated/COTHist{}.csv"
 
 
 def fetch_ice(raw):
@@ -62,6 +64,13 @@ def fetch_ice(raw):
                 p.write_bytes(r.content)
         if p.exists():
             frames.append(pd.read_csv(p, dtype=str, encoding="utf-8-sig"))
+        if y >= this - 1:
+            pa = d / f"COTHistAuto{y}.csv"
+            r = _get(ICE_URL_AUTO.format(y))
+            if r is not None and r.status_code == 200 and len(r.content) > 1000:
+                pa.write_bytes(r.content)
+            if pa.exists():
+                frames.append(pd.read_csv(pa, dtype=str, encoding="utf-8-sig"))
     df = pd.concat(frames, ignore_index=True)
     df.columns = [c.strip().lower() for c in df.columns]
     name = df["market_and_exchange_names"].str.strip()

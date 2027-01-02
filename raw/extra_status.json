@@ -1,0 +1,41 @@
+{
+ "fetched": "2027-01-02T14:40:22+00:00",
+ "ice": {
+  "rows": 8428,
+  "latest": "2026-12-22",
+  "markets": [
+   "ICE Brent Crude Futures",
+   "ICE Cocoa Futures",
+   "ICE Dubai 1st Line Futures",
+   "ICE Gasoil Futures",
+   "ICE Robusta Coffee Futures",
+   "ICE Wheat Futures",
+   "ICE White Sugar Futures"
+  ],
+  "seconds": 1.0
+ },
+ "fxopts": {
+  "rows": 87504,
+  "days_fetched": 0,
+  "days_known": 100,
+  "seconds": 1.6
+ },
+ "jpx": {
+  "eq_weeks": 155,
+  "dv_rows": 26400,
+  "links": 607,
+  "old_xls_links": 141,
+  "old_parsed": 0,
+  "old_failed": 0,
+  "seconds": 1.5
+ },
+ "twse": {
+  "weeks": 109,
+  "calls": 8,
+  "seconds": 25.7
+ },
+ "india": {
+  "latest_day": "2027-01-01",
+  "seconds": 2.6
+ }
+}
